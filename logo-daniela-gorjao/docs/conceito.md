@@ -79,6 +79,25 @@ Linha de eletrocardiograma, estetoscópio, cruz, coração vermelho preenchido, 
 | Direção B reformulada como dupla circulação | Complementar | dar conceito ao traço contínuo |
 | Assimetria com lóbulo maior à direita | Complementar | ventrículo esquerdo em vista frontal |
 
+## Rodada v2 · após o retorno da cliente
+
+**Retorno recebido.** Os finalistas da Fase 2 foram reprovados ("ficaram horríveis"). Pedido: algo mais próximo da referência 05 (Sterlyn), bem sofisticado, e uma opção de D em formato de coração, talvez misturando D e G.
+
+**Leitura da referência 05 (ampliada).** A sofisticação dela vem de quatro coisas: traço quase uniforme com pontas arredondadas (sem bola extra), curvas sempre saindo tangentes das retas (nenhuma quina acidental), peso sólido na ponta do coração onde duas linhas convergem, e o entalhe tratado como respiro em vez de um encontro de traços. Os esboços da Fase 2 falhavam exatamente nisso: pontas cortadas, cúspides e respiros fragmentados.
+
+**Ideia central da v2 (Complementar).** O coração geométrico é um quadrado com dois semicírculos em lados vizinhos. Girado 45° no sentido horário, um dos lados retos fica vertical e vira a **haste do D**; os dois lóbulos formam o **bojo**; a ponta vira o canto inferior do D. O entalhe vai para o alto à direita, que é onde fica a abertura do **G**. A tangente do lóbulo direito no entalhe já aponta para dentro, então o traço segue reto e vira a **barra do G** sem nenhuma quina. Um traço contínuo resulta em D, G e coração.
+
+**Diferença em relação à Sterlyn.** Ela é vertical e tem uma diagonal interna que liga o lóbulo direito ao canto esquerdo. A v2 é inclinada, não tem diagonal interna, e a barra é horizontal em relação ao quadrado-base. Uma versão vertical com diagonal interna (P5) foi testada e descartada porque a metade de cima ficava quase idêntica à da Sterlyn.
+
+| Opção | Descrição | Leitura |
+|---|---|---|
+| R1 | D+G itálico, quadrado-base girado −30° a partir dos 45° (inclinação final de 15°), barra com 40% do lado | Coração primeiro, depois G e D. Recomendada. |
+| R2 | Igual a R1 com inclinação final de 23° | D mais visível, coração um pouco mais "deitado" |
+| R3 | D itálico sem barra; entalhe como respiro entre dois terminais | O mais calmo; perde o G |
+| R4 | D+G reto, haste vertical | D imediato; coração em segundo plano |
+
+Construção (arquivo `exploracao/v2/gerar_v2c.py`): quadrado-base de lado 50; lóbulos com raio 25 centrados no meio dos lados superior e direito; traço 6,2; pontas arredondadas; cunha sólida no canto interno da ponta com borda côncava de raio 8.
+
 ## Fase 3 · Refinamento
 
-Aguardando a escolha do finalista.
+Aguardando a escolha entre R1, R2, R3 e R4.

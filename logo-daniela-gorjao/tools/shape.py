@@ -88,3 +88,24 @@ def vstroke(d, wfunc, n=240, miter=True):
         p.simplify()
         acc = p if acc is None else union(acc, p)
     return acc
+
+def disc(c, r):
+    x, y = c
+    return fill(f"M {x-r} {y} A {r} {r} 0 1 0 {x+r} {y} A {r} {r} 0 1 0 {x-r} {y} Z")
+
+def poly(pts):
+    p = pathops.Path(); pen = p.getPen()
+    area = sum(pts[i][0]*pts[(i+1)%len(pts)][1]-pts[(i+1)%len(pts)][0]*pts[i][1] for i in range(len(pts)))
+    if area < 0: pts = pts[::-1]
+    pen.moveTo(pts[0]); [pen.lineTo(v) for v in pts[1:]]; pen.closePath(); return p
+
+def band(co, ro, ci, ri):
+    """Faixa entre dois círculos (externo e interno fora de centro): espessura variável."""
+    return diff(disc(co, ro), disc(ci, ri))
+
+def sector(c, r, a0, a1, cw=True, n=64):
+    """Polígono em leque do centro c, de a0 a a1 (graus), raio r; usado como máscara."""
+    from math import cos, sin, radians
+    span = (a1 - a0) % 360 if cw else -((a0 - a1) % 360)
+    pts = [c] + [(c[0] + r*cos(radians(a0 + span*i/n)), c[1] + r*sin(radians(a0 + span*i/n))) for i in range(n+1)]
+    return poly(pts)
